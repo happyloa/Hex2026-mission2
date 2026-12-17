@@ -20,18 +20,19 @@ npm run dev
 
 開啟 <http://localhost:3000/>。VS Code 擴充套件建議見 [.vscode/extensions.json](./.vscode/extensions.json)。
 
-| 指令                   | 用途                               |
-| ---------------------- | ---------------------------------- |
-| `npm run format`       | 以 Prettier 格式化並排序 class     |
-| `npm run format:check` | 檢查格式                           |
-| `npm run typecheck`    | 型別檢查                           |
-| `npm run build`        | 產生靜態網站（與 `generate` 相同） |
-| `npm run preview`      | 預覽建置結果                       |
-| `npm run generate`     | 產生靜態網站至 `.output/public`    |
-| `npm run test:static`  | 檢查靜態輸出的文章資料、網址與圖片 |
-| `npm audit`            | 掃描相依套件漏洞                   |
+| 指令                   | 用途                                       |
+| ---------------------- | ------------------------------------------ |
+| `npm run format`       | 以 Prettier 格式化並排序 class             |
+| `npm run format:check` | 檢查格式                                   |
+| `npm run typecheck`    | 型別檢查                                   |
+| `npm run build`        | 產生靜態網站（與 `generate` 相同）         |
+| `npm run preview`      | 預覽建置結果                               |
+| `npm run generate`     | 產生靜態網站至 `.output/public`            |
+| `npm run test:static`  | 檢查靜態輸出的文章資料、網址與圖片         |
+| `npm run test:browser` | 用 Chromium 檢查文章分類、導覽與 hydration |
+| `npm audit`            | 掃描相依套件漏洞                           |
 
-`test:static` 需要先執行 `generate`。[CI](./.github/workflows/ci.yml) 會在推送至 `main` 與 PR 時依序執行格式、型別、靜態產生、整合測試與漏洞掃描（moderate 以上即失敗）。
+兩項測試都需要先執行 `npm run generate`。第一次跑瀏覽器測試前，請先執行 `npx playwright install chromium --only-shell`。[CI](./.github/workflows/ci.yml) 會在推送至 `main` 與 PR 時依序執行格式、型別、靜態產生、整合測試與漏洞掃描（moderate 以上即失敗）。
 
 字型由 Nuxt Fonts 自託管。首次安裝或建置需連線下載 Noto Sans TC，並依 `app`、`content` 的文字裁切成單一可變字型。來源與流程見 [build/fonts.ts](./build/fonts.ts)，授權見 [OFL.txt](./public/fonts/OFL.txt)。
 
@@ -71,7 +72,7 @@ Cloudflare Pages 使用：
 
 部署至其他網域時，設定 `NUXT_PUBLIC_SITE_URL=https://your-domain.com`，供 OG 與分享網址使用。預設部署於網域根目錄；部署至子路徑時設定 `NUXT_APP_BASE_URL=/your-repo-name/`，圖片、CSS 背景圖與 favicon 都會自動加上前綴。
 
-[public/_headers](./public/_headers) 設定 CSP 等安全標頭與圖片快取，`/_nuxt` 與 `/_images` 的長效快取由 Nitro 依資源設定自動產生；CSP 僅允許同源資源，新增外部服務（分析、嵌入內容等）時需同步調整。Nuxt Content 建置時使用 Node.js 內建 SQLite，部署只需靜態 HTML、JSON 與資源檔。Nuxt DevTools 僅在開發環境啟用。
+[public/_headers](./public/_headers) 設定 CSP 等安全標頭與圖片快取，`/_nuxt` 與 `/_images` 的長效快取由 Nitro 依資源設定自動產生；`npm run build` 和 `npm run generate` 會依產出的 HTML 計算行內腳本的 SHA-256，寫入輸出目錄的 `_headers`。CSP 限制外部資源來源，新增外部服務（分析、嵌入內容等）時需同步調整。Nuxt Content 建置時使用 Node.js 內建 SQLite，部署只需靜態 HTML、JSON 與資源檔。Nuxt DevTools 僅在開發環境啟用。
 
 ## 展示功能限制
 

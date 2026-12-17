@@ -4,8 +4,13 @@ export const ALL_TAGS_LABEL = '全部'
 export const useTagQuery = () => {
   const route = useRoute()
   const router = useRouter()
+  const ready = ref(!useNuxtApp().isHydrating)
+  onMounted(() => {
+    ready.value = true
+  })
 
   const activeTag = computed(() => {
+    if (!ready.value) return ALL_TAGS_LABEL
     const tag = route.query.tag
 
     return typeof tag === 'string' && tag ? tag : ALL_TAGS_LABEL
@@ -21,7 +26,7 @@ export const useTagQuery = () => {
       query.tag = tag
     }
 
-    router.push({ query })
+    router.push({ path: route.path.endsWith('/') ? route.path : route.path + '/', query })
   }
 
   return { activeTag, setTag }

@@ -14,28 +14,32 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:static": "node --test tests/static-site.test.mjs",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "postgenerate": "node build/headers.mjs",
+    "postbuild": "node build/headers.mjs",
+    "test:browser": "playwright test tests/browser.spec.mjs"
   },
   "dependencies": {
-    "@nuxt/content": "^3.16.2",
-    "@nuxt/fonts": "^1.2.0",
-    "@nuxt/icon": "^2.6.2",
-    "nuxt": "^4.6.4",
-    "swiper": "^14.4.0",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
+    "nuxt": "^4.7.1",
+    "swiper": "^14.5.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.153",
-    "@iconify-json/simple-icons": "^1.2.102",
+    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "prettier": "^3.10.0",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sharp": "^0.35.5",
-    "subset-font": "^2.9.0",
-    "tailwindcss": "^4.3.4",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.2"
   },
   "overrides": {
     "@nuxt/content": {
@@ -47,6 +51,9 @@
     },
     "readdir-glob": {
       "minimatch": "^11.0.4"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.9"
     }
   },
   "allowScripts": {

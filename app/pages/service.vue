@@ -7,6 +7,10 @@ const runtimeConfig = useRuntimeConfig()
 const siteOrigin = resolveSiteOrigin(runtimeConfig.public.siteUrl, requestUrl.origin)
 const route = useRoute()
 const router = useRouter()
+const ready = ref(!useNuxtApp().isHydrating)
+onMounted(() => {
+  ready.value = true
+})
 const bannerStyle = {
   '--banner-mobile-image': toCssImage(
     '/img/service/mobile/service_banner.webp',
@@ -37,8 +41,8 @@ if (!fallbackService) {
 
 // 依照網址 service 參數決定目前選取的項目；若參數不存在或不合法則回到預設項目。
 // 選取的項目同時供 banner active 狀態與流程區塊共用。
-const activeService = computed(
-  () => findService([route.query.service].flat()[0]) ?? fallbackService
+const activeService = computed(() =>
+  ready.value ? (findService([route.query.service].flat()[0]) ?? fallbackService) : fallbackService
 )
 const activeServiceKey = computed(() => activeService.value.key)
 const serviceSteps = computed(() => activeService.value.steps)
@@ -46,6 +50,7 @@ const serviceSteps = computed(() => activeService.value.steps)
 // 點擊 banner 項目時只更新 service query，保留頁面上其它既有 query。
 const setActiveService = (service: ServiceItem) => {
   router.push({
+    path: '/service/',
     query: {
       ...route.query,
       service: service.key

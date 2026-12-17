@@ -14,8 +14,7 @@ useSeoMeta(
   })
 )
 
-const blogTabs = [
-  ALL_TAGS_LABEL,
+const tagOrder = [
   '品牌設計',
   '平面設計',
   'UIUX 設計',
@@ -29,6 +28,12 @@ const blogTabs = [
 const { activeTag: activeBlogTab, setTag: setBlogTab } = useTagQuery()
 
 const { data: posts, status: postsStatus } = await useBlogIndex()
+
+const blogTabs = computed(() => {
+  const tags = new Set(posts.value.flatMap((post) => post.tags))
+  tags.delete(ALL_TAGS_LABEL)
+  return [ALL_TAGS_LABEL, ...tagOrder.filter((tag) => tags.delete(tag)), ...tags]
+})
 
 const isPostsPending = computed(
   () => postsStatus.value === 'idle' || postsStatus.value === 'pending'
