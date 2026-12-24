@@ -28,9 +28,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/lucide": "^1.2.168",
     "@iconify-json/simple-icons": "^1.2.107",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "prettier": "^3.10.3",
@@ -39,7 +39,7 @@
     "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.4.2"
+    "vue-tsc": "^3.4.4"
   },
   "overrides": {
     "@nuxt/content": {
